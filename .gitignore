@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Data & artifacts
+data/raw/
+data/sft/
+outputs/
+checkpoints/
+runs/
+wandb/
+predictions*.csv
+submission.zip
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

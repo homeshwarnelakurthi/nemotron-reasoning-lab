@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nemotron-reasoning-lab"
+version = "0.1.0"
+description = "End-to-end pipeline for improving structured reasoning with NVIDIA Nemotron-3-Nano-30B: synthetic puzzle generation, CoT SFT data, rank-32 LoRA fine-tuning, and a boxed-answer evaluation harness."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Homeswar Rao Nelakurthi" }]
+keywords = ["llm", "reasoning", "lora", "nemotron", "fine-tuning", "synthetic-data"]
+
+# The core package (puzzle generation, SFT building, answer extraction,
+# submission packaging) is stdlib-only on purpose, so it runs anywhere.
+dependencies = []
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.4",
+    "transformers>=4.48",
+    "datasets>=2.20",
+    "peft>=0.14",
+    "trl>=0.13",
+    "accelerate>=1.0",
+    "pyyaml>=6.0",
+]
+eval = [
+    "vllm>=0.8",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

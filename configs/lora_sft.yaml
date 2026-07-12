@@ -1,0 +1,26 @@
+# LoRA SFT configuration for Nemotron-3-Nano-30B.
+
+model_id: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B
+output_dir: outputs/lora_sft
+
+data:
+  train: data/sft/train.jsonl
+  val: data/sft/val.jsonl
+
+# Rank capped at 32 by the vLLM serving harness (max_lora_rank 32).
+# Attention-only targets: vLLM's LoRA runtime does not apply adapters to
+# Mamba/MoE modules in this hybrid architecture.
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+max_seq_length: 4096
+epochs: 2
+per_device_batch_size: 1
+gradient_accumulation: 8
+learning_rate: 1e-4
+warmup_ratio: 0.03
+eval_steps: 100
+seed: 42

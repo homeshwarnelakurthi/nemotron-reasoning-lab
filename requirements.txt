@@ -1,0 +1,17 @@
+# Full GPU environment (training + evaluation).
+# The core package (data generation, SFT building, metric, packaging) is
+# stdlib-only and needs none of this.
+
+torch>=2.4
+transformers>=4.48
+datasets>=2.20
+peft>=0.14
+trl>=0.13
+accelerate>=1.0
+pyyaml>=6.0
+
+# Optional: fast batched evaluation backend (Linux + CUDA).
+# vllm>=0.8
+
+# Dev
+pytest>=8.0
